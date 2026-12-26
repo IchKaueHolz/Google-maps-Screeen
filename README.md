@@ -1,6 +1,6 @@
 # ESP32 CYD Stau-Monitor (`cyd-stau`)
 
-Eigenständiger Live-Stau-Monitor für das **Freenove 4.0" CYD (ESP32-32E, 480×320, ST7796, resistiver Touch)** auf Basis von PlatformIO und der Google Routes API. Kein Server und kein Browser-Proxy nötig: Die Übersichtskarte wird direkt auf dem ESP32 aus den API-Polylines über ein vorab erzeugtes dunkles Kartenbild gezeichnet.
+Eigenständiger Live-Stau-Monitor für das **Freenove 4.0" CYD (ESP32-32E, 480×320, ST7796, resistiver Touch)**(https://www.amazon.de/dp/B0GVXJV8GR?ref=fed_asin_title&th=1) auf Basis von PlatformIO und der Google Routes API. Kein Server und kein Browser-Proxy nötig: Die Übersichtskarte wird direkt auf dem ESP32 aus den API-Polylines über ein vorab erzeugtes dunkles Kartenbild gezeichnet.
 
 | | |
 |---|---|
