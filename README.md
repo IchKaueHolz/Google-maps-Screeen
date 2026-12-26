@@ -4,7 +4,7 @@ Eigenständiger Live-Stau-Monitor für das **Freenove 4.0" CYD (ESP32-32E, 480×
 
 | | |
 |---|---|
-| ![Display Esslingen → Stuttgart](docs/display-1.jpg) | ![Display Esslingen → Marnheim](docs/display-2.jpg) |
+| ![Display Esslingen → Stuttgart](docs/display-1.jpg) | ![Display Esslingen → Hamburg](docs/display-2.jpg) |
 
 ## Features
 
