@@ -107,6 +107,24 @@ void drawKeyboard();
 bool fetchRoutes();
 bool connectWiFi();
 
+// Eigene Namen fuer die bekannte Strecke. Googles Beschreibung ("A8" / "L1192 und A8") ist nicht
+// stabil, daher: B10-Route per Name, die beiden A8-Routen per Laenge (laengere = A8/A831).
+// Passt das Muster nicht (andere Adressen/Routen), bleiben Googles Namen unveraendert.
+void applyRouteNames() {
+  int a8[3], a8n = 0, b10 = -1;
+  for (int i = 0; i < routeCount; i++) {
+    if (!routes[i].valid) continue;
+    if (routes[i].desc.indexOf("B10") >= 0) b10 = i;
+    else if (routes[i].desc.indexOf("A8") >= 0 && a8n < 3) a8[a8n++] = i;
+  }
+  if (b10 < 0 || a8n != 2) return;
+  int longer  = (routes[a8[0]].distanceKm >= routes[a8[1]].distanceKm) ? a8[0] : a8[1];
+  int shorter = (longer == a8[0]) ? a8[1] : a8[0];
+  routes[longer].desc  = "A8/A831";
+  routes[shorter].desc = "A8/Nord-Sued";
+  routes[b10].desc     = "B10/B14";
+}
+
 // Kurzname aus Adresse: Teil nach dem letzten Komma ohne PLZ ("..., 73730 Esslingen" -> "Esslingen")
 String labelFromAddress(const char* addr) {
   String a = String(addr);
@@ -287,11 +305,12 @@ void drawRouteCards() {
   }
 }
 
-// Hauptroute: kraeftige/dunklere Toene, Alternativen: hellere Toene
+// Hauptroute: hell (hellblau, Stau hellrot/-orange) -> aus jedem Blickwinkel gut sichtbar
+// Alternativen: dunklere Toene, damit sie sich klar von der Hauptroute abheben
 uint16_t shadeColor(uint16_t c, bool mainRoute) {
-  if (c == TFT_RED)    return mainRoute ? tft.color565(190, 0, 0)   : tft.color565(255, 130, 130);
-  if (c == TFT_ORANGE) return mainRoute ? tft.color565(215, 105, 0) : tft.color565(255, 210, 110);
-  return                      mainRoute ? tft.color565(0, 150, 40)  : tft.color565(150, 255, 160);
+  if (c == TFT_RED)    return mainRoute ? tft.color565(255, 60, 60)   : tft.color565(150, 20, 20);
+  if (c == TFT_ORANGE) return mainRoute ? tft.color565(255, 180, 40)  : tft.color565(160, 90, 0);
+  return                      mainRoute ? tft.color565(150, 255, 160) : tft.color565(13, 133, 30);
 }
 
 void drawOverviewMap() {
@@ -410,7 +429,7 @@ void drawOverviewMap() {
   }
 
   tft.fillCircle(startX, startY, 5, TFT_WHITE);
-  tft.fillCircle(endX, endY, 6, TFT_CYAN);
+  tft.fillCircle(endX, endY, 6, TFT_WHITE);
   tft.drawCircle(endX, endY, 6, TFT_BLACK);
 
   // Beschriftung ueber Start und Ziel (automatisch aus den Adressen)
@@ -751,6 +770,7 @@ bool fetchRoutes() {
     routeCount++;
   }
 
+  applyRouteNames();
   lastErr = (routeCount == 0) ? "Keine Route" : "";
   if (routeCount > 0) lastOkTime = getClockString();
   drawRouteCards();
