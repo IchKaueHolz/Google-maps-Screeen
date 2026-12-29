@@ -107,23 +107,7 @@ void drawKeyboard();
 bool fetchRoutes();
 bool connectWiFi();
 
-// Eigene Namen fuer die bekannte Strecke. Googles Beschreibung ("A8" / "L1192 und A8") ist nicht
-// stabil, daher: B10-Route per Name, die beiden A8-Routen per Laenge (laengere = A8/A831).
-// Passt das Muster nicht (andere Adressen/Routen), bleiben Googles Namen unveraendert.
-void applyRouteNames() {
-  int a8[3], a8n = 0, b10 = -1;
-  for (int i = 0; i < routeCount; i++) {
-    if (!routes[i].valid) continue;
-    if (routes[i].desc.indexOf("B10") >= 0) b10 = i;
-    else if (routes[i].desc.indexOf("A8") >= 0 && a8n < 3) a8[a8n++] = i;
-  }
-  if (b10 < 0 || a8n != 2) return;
-  int longer  = (routes[a8[0]].distanceKm >= routes[a8[1]].distanceKm) ? a8[0] : a8[1];
-  int shorter = (longer == a8[0]) ? a8[1] : a8[0];
-  routes[longer].desc  = "A8/A831";
-  routes[shorter].desc = "A8/Nord-Sued";
-  routes[b10].desc     = "B10/B14";
-}
+
 
 // Kurzname aus Adresse: Teil nach dem letzten Komma ohne PLZ ("..., 73730 Esslingen" -> "Esslingen")
 String labelFromAddress(const char* addr) {
