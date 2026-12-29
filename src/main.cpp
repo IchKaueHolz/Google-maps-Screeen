@@ -63,7 +63,7 @@ struct RouteData {
   int delayMin;
   float distanceKm;
   bool valid;
-  SpeedInterval intervals[24];
+  SpeedInterval intervals[64];
   int intervalCount;
 };
 
@@ -661,6 +661,7 @@ bool fetchRoutes() {
   reqDoc["travelMode"]               = "DRIVE";
   reqDoc["routingPreference"]        = "TRAFFIC_AWARE";
   reqDoc["computeAlternativeRoutes"] = true;
+  reqDoc["extraComputations"][0]     = "TRAFFIC_ON_POLYLINE";
 
   String payload;
   serializeJson(reqDoc, payload);
@@ -717,7 +718,7 @@ bool fetchRoutes() {
 
     JsonArray ivs = rObj["travelAdvisory"]["speedReadingIntervals"].as<JsonArray>();
     for (JsonObject iv : ivs) {
-      if (r.intervalCount >= 24) break;
+      if (r.intervalCount >= 64) break;
       r.intervals[r.intervalCount].startIdx = iv["startPolylinePointIndex"] | 0;
       r.intervals[r.intervalCount].endIdx   = iv["endPolylinePointIndex"]   | 0;
       r.intervals[r.intervalCount].color    = getSpeedColor(iv["speed"] | "NORMAL");
